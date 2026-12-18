@@ -135,7 +135,7 @@ linker_plugin::linker_plugin(struct ld_plugin_tv *tv)
 	ElfW(auxv_t) *auxv = get_auxv_via_environ(environ, &auxv, (void*)-1);
 	assert(auxv);
 	struct auxv_limits auxv_limits = get_auxv_limits(auxv);
-	for (const char **p = auxv_limits.argv_vector_start; *p; ++p)
+	for (const char **p = auxv_limits.arg_vector_start; *p; ++p)
 	{
 		debug_println(1, "Saw arg: `%s'", *p);
 		job->cmdline.push_back(*p);
